@@ -1,0 +1,48 @@
+name: Holland2Stay Alerts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3-58/5 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: housing-alert
+  cancel-in-progress: false
+
+jobs:
+  check-homes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+
+    env:
+      CODOMO_COUNTRIES: nl
+      CODOMO_PRICE_MAX: "1500"
+      CODOMO_PERSONS: "2"
+      CODOMO_CONTRACT: long
+      CODOMO_INTEREST: "false"
+      CODOMO_DASHBOARD: "off"
+      CODOMO_DATA_DIR: .housing-data
+      CODOMO_NOTIFY: ${{ secrets.CODOMO_NOTIFY }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/cache@v4
+        with:
+          path: .housing-data
+          key: housing-${{ github.run_id }}
+          restore-keys: |
+            housing-
+
+      - name: Install
+        run: pip install .
+
+      - name: Check homes
+        run: codomo-alerts watch --once
