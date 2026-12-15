@@ -19,7 +19,7 @@ jobs:
 
     env:
       CODOMO_COUNTRIES: nl
-      CODOMO_PRICE_MAX: "1500"
+      CODOMO_PRICE_MAX: "1650"
       CODOMO_PERSONS: "2"
       CODOMO_CONTRACT: long
       CODOMO_INTEREST: "false"
