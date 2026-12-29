@@ -25,6 +25,7 @@ jobs:
       CODOMO_PERSONS: "2"
       CODOMO_CONTRACT: long
       CODOMO_INTEREST: "true"
+      CODOMO_DIGEST_AFTER: "1000"
       CODOMO_DASHBOARD: "off"
       CODOMO_DATA_DIR: .housing-data
       CODOMO_NOTIFY: ${{ secrets.CODOMO_NOTIFY }}
