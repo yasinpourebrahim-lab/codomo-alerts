@@ -22,7 +22,7 @@ jobs:
       CODOMO_PRICE_MAX: "1650"
       CODOMO_PERSONS: "2"
       CODOMO_CONTRACT: long
-      CODOMO_INTEREST: "false"
+      CODOMO_INTEREST: "true"
       CODOMO_DASHBOARD: "off"
       CODOMO_DATA_DIR: .housing-data
       CODOMO_NOTIFY: ${{ secrets.CODOMO_NOTIFY }}
